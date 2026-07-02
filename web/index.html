@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08111f" />
+  <title>AstraQuery AI — Local SQL Intelligence Lab</title>
+  <link rel="icon" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="background-system" aria-hidden="true">
+    <div class="mesh mesh-one"></div>
+    <div class="mesh mesh-two"></div>
+    <div class="grid-glow"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="#top" aria-label="AstraQuery AI home">
+        <img src="./assets/logo.svg" alt="AstraQuery AI logo" />
+        <span><strong>AstraQuery</strong><small>Local SQL + AI Lab</small></span>
+      </a>
+      <nav class="nav-stack" aria-label="Primary navigation">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#assistant">AI Analyst</a>
+        <a href="#workbench">SQL Workbench</a>
+        <a href="#anomalies">Risk Signals</a>
+        <a href="#schema">Schema</a>
+      </nav>
+      <div class="trust-card">
+        <span class="dot"></span>
+        <div>
+          <strong>100% local</strong>
+          <small>SQLite, Python stdlib, no cloud APIs, no paid services.</small>
+        </div>
+      </div>
+    </aside>
+
+    <main id="top" class="main-content">
+      <header class="hero" id="dashboard">
+        <div class="eyebrow"><span></span> portfolio-grade SQL intelligence product</div>
+        <div class="hero-row">
+          <div>
+            <h1>A local AI analyst that turns SQLite data into decisions.</h1>
+            <p>AstraQuery AI ships with a seeded commerce database, safe SQL execution, natural-language intent routing, anomaly detection, charts, and a professional dashboard built without external dependencies.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-btn" id="jumpAsk">Ask the AI</button>
+            <button class="secondary-btn" id="loadDemo">Run demo scan</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="metric-grid" id="metricGrid" aria-live="polite">
+        <article class="metric-card skeleton"></article>
+        <article class="metric-card skeleton"></article>
+        <article class="metric-card skeleton"></article>
+        <article class="metric-card skeleton"></article>
+      </section>
+
+      <section class="split-grid section-rise">
+        <article class="panel xl-panel">
+          <div class="panel-header">
+            <div><span>Trend intelligence</span><h2>Monthly revenue</h2></div>
+            <button class="tiny-btn" data-question="show revenue by month">Explain</button>
+          </div>
+          <canvas id="revenueChart" height="270" aria-label="Monthly revenue chart"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <div><span>Mix model</span><h2>Segment revenue</h2></div>
+          </div>
+          <canvas id="segmentChart" height="270" aria-label="Segment revenue chart"></canvas>
+          <div class="legend" id="segmentLegend"></div>
+        </article>
+      </section>
+
+      <section class="assistant-zone section-rise" id="assistant">
+        <article class="panel assistant-panel">
+          <div class="panel-header">
+            <div><span>Offline AI-style analyst</span><h2>Ask the database in plain English</h2></div>
+            <span class="status-pill">No API</span>
+          </div>
+          <div class="ask-row">
+            <input id="askInput" placeholder="Example: Find churn risk customers or show campaign ROI" autocomplete="off" />
+            <button class="primary-btn" id="askBtn">Analyze</button>
+          </div>
+          <div class="prompt-chips">
+            <button data-question="show revenue by month">Revenue by month</button>
+            <button data-question="which products perform best">Top products</button>
+            <button data-question="find churn risk customers">Churn risk</button>
+            <button data-question="show campaign ROI">Campaign ROI</button>
+            <button data-question="show inventory pressure">Inventory pressure</button>
+          </div>
+          <div id="aiAnswer" class="answer-card muted-answer">
+            <strong>Ready for analysis.</strong>
+            <p>Ask a question and the local agent will choose a SQL pattern, run it safely, and explain the result.</p>
+          </div>
+        </article>
+
+        <article class="panel insight-panel" id="anomalies">
+          <div class="panel-header">
+            <div><span>Signal scanner</span><h2>Live risk signals</h2></div>
+            <button class="tiny-btn" id="refreshAnomalies">Refresh</button>
+          </div>
+          <div id="signalList" class="signal-list"></div>
+        </article>
+      </section>
+
+      <section class="workbench section-rise" id="workbench">
+        <article class="panel sql-panel">
+          <div class="panel-header">
+            <div><span>Read-only SQL lab</span><h2>SQL Workbench</h2></div>
+            <div class="header-actions">
+              <select id="sampleSelect" aria-label="Sample query"></select>
+              <button class="secondary-btn small" id="doctorBtn">Doctor</button>
+              <button class="primary-btn small" id="runSql">Run SQL</button>
+            </div>
+          </div>
+          <textarea id="sqlEditor" spellcheck="false"></textarea>
+          <div class="doctor-box" id="doctorBox"></div>
+          <div class="table-shell"><table id="resultTable"></table></div>
+        </article>
+      </section>
+
+      <section class="schema-grid section-rise" id="schema">
+        <article class="panel">
+          <div class="panel-header">
+            <div><span>Database design</span><h2>Tables & relationships</h2></div>
+          </div>
+          <div id="schemaCards" class="schema-cards"></div>
+        </article>
+        <article class="panel small-notes">
+          <div class="panel-header"><div><span>What makes it AI-based?</span><h2>Local intelligence layer</h2></div></div>
+          <ul>
+            <li>Natural-language intent detection maps questions to safe SQL templates.</li>
+            <li>Anomaly scoring uses z-scores, refund pressure, and business rules.</li>
+            <li>The SQL Doctor explains risk and gives query-quality suggestions.</li>
+            <li>All reasoning runs locally. No OpenAI, no Gemini, no paid API.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

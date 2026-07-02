@@ -1,0 +1,18 @@
+<svg width="132" height="132" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="9" y="9" width="114" height="114" rx="32" fill="#0C1222"/>
+  <rect x="9" y="9" width="114" height="114" rx="32" stroke="url(#g)" stroke-width="4"/>
+  <path d="M37 82C48 58 62 45 94 35" stroke="url(#a)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M40 92H96" stroke="#EAF2FF" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="45" cy="74" r="8" fill="#77E2C8"/>
+  <circle cx="65" cy="55" r="8" fill="#7AA7FF"/>
+  <circle cx="91" cy="38" r="8" fill="#F0A7FF"/>
+  <path d="M39 43h31M39 55h17" stroke="#EAF2FF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+  <defs>
+    <linearGradient id="g" x1="18" y1="12" x2="116" y2="119" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#77E2C8"/><stop offset=".52" stop-color="#7AA7FF"/><stop offset="1" stop-color="#F0A7FF"/>
+    </linearGradient>
+    <linearGradient id="a" x1="38" y1="82" x2="94" y2="35" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#77E2C8"/><stop offset="1" stop-color="#7AA7FF"/>
+    </linearGradient>
+  </defs>
+</svg>
